@@ -1,0 +1,60 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class Snake_Movement : MonoBehaviour
+{
+    private int snakeDirectionX = 0;
+    private int snakeDirectionY = 0;
+
+    private float timeCounter = 0f;
+    private const float TIME_COUNTER_MAX = 0.15f; 
+    private void Start()
+    {
+        
+    }
+
+    private void Update()
+    {
+        InputHandling();
+        SnakeMovement();
+    }
+
+    private void InputHandling()
+    {
+        //Up
+        if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow))
+        {
+            snakeDirectionX = 0;
+            snakeDirectionY = 1;
+        }
+        //Left
+        else if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow))
+        {
+            snakeDirectionX = -1;
+            snakeDirectionY = 0;
+        }
+        //Right
+        else if (Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow))
+        {
+            snakeDirectionX = 1;
+            snakeDirectionY = 0;
+        }
+        //Down
+        else if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow))
+        {
+            snakeDirectionX = 0;
+            snakeDirectionY = -1;
+        }
+    }
+
+    private void SnakeMovement()
+    {
+        timeCounter += Time.deltaTime;
+        if (timeCounter >= TIME_COUNTER_MAX)
+        {
+            transform.position += new Vector3(snakeDirectionX, snakeDirectionY, 0);
+            timeCounter = 0f;
+        }
+        
+    }
+}
