@@ -2,7 +2,16 @@ using UnityEngine;
 
 public class GridSystem
 {
-    private Vector2Int gridSize = new Vector2Int(10, 10);
+    private int gridWidth;
+    private int gridHeight;
     
+
+    public GridSystem(int width, int height)
+    {
+        this.gridWidth = width;
+        this.gridHeight = height;
+    }
     
+
+
 }

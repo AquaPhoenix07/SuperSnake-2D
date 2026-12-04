@@ -24,26 +24,38 @@ public class Snake_Movement : MonoBehaviour
         //Up
         if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow))
         {
-            snakeDirectionX = 0;
-            snakeDirectionY = 1;
+            if (snakeDirectionY != -1)
+            {
+                snakeDirectionX = 0;
+                snakeDirectionY = 1;
+            }
         }
         //Left
         else if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow))
         {
-            snakeDirectionX = -1;
-            snakeDirectionY = 0;
+            if (snakeDirectionX != 1)
+            {
+                snakeDirectionX = -1;
+                snakeDirectionY = 0;
+            }
         }
         //Right
         else if (Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow))
         {
-            snakeDirectionX = 1;
-            snakeDirectionY = 0;
+            if (snakeDirectionX != -1)
+            {
+                snakeDirectionX = 1;
+                snakeDirectionY = 0;
+            }
         }
         //Down
         else if (Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow))
         {
-            snakeDirectionX = 0;
-            snakeDirectionY = -1;
+            if (snakeDirectionY != 1)
+            {
+                snakeDirectionX = 0;
+                snakeDirectionY = -1;
+            }
         }
     }
 
