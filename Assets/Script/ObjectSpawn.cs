@@ -19,7 +19,7 @@ public class ObjectSpawn<T> where T : Component
         }
     }
 
-    private T GetObjectSpawned()
+    public T GetObjectSpawned()
     {
         if (objectPooling.Count > 0)
         {
@@ -34,9 +34,15 @@ public class ObjectSpawn<T> where T : Component
         }
     }
 
-    private void ReturnObject(T prefab)
+    public void ReturnObject(T prefab)
     {
         prefab.gameObject.SetActive(false);
         objectPooling.Enqueue(prefab);
+    }
+
+    public void SpawnObject(Vector2Int positionSpawn)
+    {
+        T objectSpawn = GetObjectSpawned();
+        objectSpawn.transform.position = new Vector3(positionSpawn.x, positionSpawn.y, 0);
     }
 }

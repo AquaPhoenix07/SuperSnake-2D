@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,9 +9,17 @@ public class Snake_Movement : MonoBehaviour
 
     private float timeCounter = 0f;
     private const float TIME_COUNTER_MAX = 0.15f; 
+    
+    //List
+    private LinkedList<Vector2> snakeBodyList;
+
+    private void Awake()
+    {
+        snakeBodyList = new LinkedList<Vector2>();
+    }
     private void Start()
     {
-        
+        GridSystem.OnSnakeCollision += SnakeCollision;
     }
 
     private void Update()
@@ -67,6 +76,10 @@ public class Snake_Movement : MonoBehaviour
             transform.position += new Vector3(snakeDirectionX, snakeDirectionY, 0);
             timeCounter = 0f;
         }
-        
+    }
+
+    private void SnakeCollision()
+    {
+        Destroy(this.gameObject);
     }
 }
